@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wind Energy Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    Wind Turbine Energy Prediction Based on Weather Conditions
+</div>
+
+<div class="main">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+        <h3>Give your city name to know the weather conditions..</h3>
+
+        <form action="/windapi" method="post">
+            <input type="text" name="city" placeholder="Enter City Name" required>
+            <br>
+            <button type="submit">CHECK THE WEATHER CONDITIONS</button>
+        </form>
+
+        {% if temp %}
+        <div class="weather-info">
+            <h3>The weather conditions of the city are</h3>
+            <p>Temperature: {{ temp }} °C</p>
+            <p>Humidity: {{ humidity }} %</p>
+            <p>Pressure: {{ pressure }} hPa</p>
+            <p>Wind Speed: {{ wind_speed }} m/s</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+        <h2>Predict the Wind Energy!!</h2>
+
+        <form action="/y_predict" method="post">
+            <input type="text" name="theoretical" placeholder="Theoretical Power in KWh" required>
+            <br>
+            <input type="text" name="windspeed" placeholder="Wind Speed in m/s" required>
+            <br>
+            <button type="submit">PREDICT</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
